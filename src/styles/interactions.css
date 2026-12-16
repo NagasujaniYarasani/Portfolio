@@ -1,0 +1,100 @@
+.surface-card {
+  --card-fill: var(--paper);
+  --card-line: var(--line);
+  position: relative;
+  padding: var(--card-padding);
+  border: 1px solid var(--card-line);
+  border-radius: var(--card-radius);
+  background: var(--card-fill);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--navy) 3%, transparent);
+  transition: border-color var(--transition), box-shadow var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease), translate var(--motion-duration) var(--motion-ease);
+}
+
+.icon-tile {
+  display: grid;
+  flex: none;
+  inline-size: var(--icon-tile-size);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--icon-radius);
+  border: 1px solid color-mix(in srgb, var(--teal) 14%, transparent);
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  color: var(--teal);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.icon-tile svg {
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+}
+
+.tilt-frame { display: grid; min-inline-size: 0; }
+
+.surface-card::before {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: var(--card-padding);
+  inline-size: 1.65rem;
+  block-size: 2px;
+  background: var(--gold);
+  content: '';
+  transform-origin: left center;
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.tilt-surface { transition: transform var(--motion-duration) var(--motion-ease), translate var(--motion-duration) var(--motion-ease); }
+
+.technology-icon { inline-size: 1rem; block-size: 1rem; color: var(--teal); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-revealed] {
+    animation: section-reveal var(--reveal-duration) var(--motion-ease) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-revealed] .section-heading::before,
+  .about-story[data-revealed] .about-label::before {
+    transform-origin: left;
+    animation: accent-reveal 700ms var(--motion-ease) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-revealed] .skill-items li,
+  [data-revealed] .tech-list li,
+  .hero-details[data-revealed] .hero-tech-list li {
+    animation: icon-reveal 450ms var(--motion-ease) calc(var(--reveal-delay, 0ms) + var(--item-order, 0) * 70ms) backwards;
+  }
+
+  [data-revealed]:focus-within { animation: none; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .surface-card:hover,
+  .tilt-frame:hover > .surface-card {
+    border-color: color-mix(in srgb, var(--teal) 48%, var(--card-line));
+    box-shadow: var(--card-shadow);
+  }
+
+  .surface-card:hover .icon-tile,
+  .tilt-frame:hover > .surface-card .icon-tile {
+    background: var(--teal);
+    color: var(--paper);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-frame:hover > .surface-card,
+  .tilt-frame:hover > .tilt-surface {
+    translate: 0 -3px;
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
+
+  .surface-card:hover::before,
+  .tilt-frame:hover > .surface-card::before { transform: scaleX(1.5); }
+}
+
+@keyframes section-reveal {
+  from { opacity: 0; translate: 0 18px; }
+}
+
+@keyframes accent-reveal { from { transform: scaleX(0.15); } }
+@keyframes icon-reveal { from { opacity: 0; scale: 0.96; } }

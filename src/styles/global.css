@@ -1,0 +1,59 @@
+@import './layout.css';
+@import './interactions.css';
+@import './intro.css';
+@import './sections.css';
+@import './visualizations.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-header-offset, var(--header-height)) + 0.75rem);
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--navy);
+  font: 400 1rem/1.65 var(--font-body);
+}
+
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+
+h1, h2, h3 {
+  font-family: var(--font-body);
+  font-weight: 650;
+  line-height: 1.12;
+}
+
+a { color: inherit; text-underline-offset: 0.24em; }
+button { color: inherit; font: inherit; }
+svg { flex: none; }
+
+:focus-visible {
+  outline: 2px solid var(--focus, var(--teal));
+  outline-offset: 4px;
+}
+
+#main:focus { outline: none; }
+
+.app-fallback { max-width: 48rem; }
+.app-fallback p { margin-block-start: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Only descriptive prose is justified; narrow layouts retain start alignment. */
+@media (min-width: 48rem) {
+  :is(.hero-intro, .hero-foundation, .about-copy p, .about-stage p,
+      .section-summary, .responsibilities li, .project-copy > .muted,
+      .project-problem, .project-scope li,
+      .education .qualification-card p.muted:not(.education-location),
+      .credentials .qualification-card p.muted,
+      .contact-copy > p:not(.contact-location)) {
+    text-align: justify;
+    text-align-last: start;
+  }
+}

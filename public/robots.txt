@@ -1,0 +1,3 @@
+# Crawlers can read the draft's noindex directive in the HTML and HTTP header.
+User-agent: *
+Disallow:

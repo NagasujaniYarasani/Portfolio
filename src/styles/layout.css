@@ -1,0 +1,184 @@
+.wrap {
+  width: min(calc(100% - 2 * var(--gutter)), var(--content-width));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--section-space); }
+
+.dark {
+  --focus: var(--gold);
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.label {
+  font: 500 var(--size-label)/1.55 var(--font-label);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.muted { color: var(--ink-muted); }
+
+.section-heading {
+  font-size: var(--size-heading);
+  max-width: 15ch;
+  letter-spacing: var(--heading-tracking);
+  text-wrap: balance;
+}
+
+.section-heading::before {
+  content: '';
+  display: block;
+  width: 2.4rem;
+  height: 2px;
+  margin-block-end: 1rem;
+  background: var(--gold);
+}
+
+.section-summary {
+  max-width: 43ch;
+  margin-block-start: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.split-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 6vw, 7rem);
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.65rem;
+  inset-inline-start: var(--gutter);
+  z-index: 3;
+  transform: translateY(-175%);
+  padding: 0.6rem 1rem;
+  background: var(--ivory);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--ivory);
+  border-block-end: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand, .site-nav a, .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.brand {
+  width: fit-content;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--teal);
+  border-radius: 0.2rem;
+  color: var(--teal);
+  font: 500 0.95rem/1 var(--font-heading);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 2.2vw, 2rem);
+}
+
+.site-nav a, .menu-toggle {
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.site-nav a { transition: color var(--transition); }
+.site-nav a:hover, .brand:hover, .site-nav a[aria-current] { color: var(--teal); }
+.site-nav a:hover, .site-nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 0.38em;
+}
+.site-nav a[aria-current] { font-weight: 650; }
+.site-nav .nav-contact { color: var(--teal); }
+.menu-toggle { display: none; }
+
+.site-footer { border-block-start: 1px solid var(--line); background: var(--ivory); }
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-height: 4.5rem;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.footer-signature { display: inline-flex; align-items: center; gap: 0.65rem; }
+.footer-signature .brand-mark { color: var(--teal); border-color: var(--line); }
+
+/* Shared tablet breakpoint across layout and section styles. */
+@media (max-width: 52rem) {
+  .menu-toggle {
+    display: inline-flex;
+    flex: none;
+    justify-content: center;
+    min-width: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0.5rem var(--gutter) 1rem;
+    max-height: calc(100dvh - var(--header-height));
+    overflow: auto;
+    background: var(--ivory);
+    border-block: 1px solid var(--line);
+  }
+
+  .site-nav[data-open='true'] { display: grid; gap: 0; }
+  .site-nav a { padding-inline: 0.25rem; }
+  .site-nav a + a { border-block-start: 1px solid var(--line); }
+}
+
+@media (max-width: 42rem) {
+  .split-section { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+}
